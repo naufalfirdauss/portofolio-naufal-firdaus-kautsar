@@ -1374,7 +1374,45 @@
     .cert-meta {
       font-size: 0.82rem;
       color: var(--text-tertiary);
+    }
+
+    .cert-footer {
       margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .cert-verify {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .cert-verify:hover {
+      background: var(--accent-primary);
+      color: var(--btn-primary-text);
+      transform: translateY(-1px);
+    }
+
+    .cert-verify-none {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      color: var(--text-tertiary);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
     .form-note {
@@ -2299,7 +2337,7 @@
         <div class="section-header">
           <span class="section-tag">Sertifikasi Profesional</span>
           <h2 class="section-title" id="certifications-title">Certifications</h2>
-          <p class="section-subtitle">Sertifikasi kompetensi dan pelatihan profesional. Klik judul sertifikat untuk verifikasi.</p>
+          <p class="section-subtitle">Sertifikasi kompetensi dan pelatihan profesional.</p>
         </div>
         <div class="cert-grid" id="certificationsContainer">
           <!-- Dynamically populated from CERTS data block -->
@@ -2713,9 +2751,10 @@
         certificationsContainer.innerHTML = CERTS.map(cert => `
           <div class="cert-card">
             <div class="cert-icon"><i class="${cert.icon}" aria-hidden="true"></i></div>
-            <h3 class="cert-title">${cert.link ? `<a href="${cert.link}" target="_blank" rel="noopener noreferrer">${cert.title}</a>` : cert.title}</h3>
+            <h3 class="cert-title">${cert.title}</h3>
             <p class="cert-issuer">${cert.issuer}</p>
             <p class="cert-meta">${cert.meta}</p>
+            <div class="cert-footer">${cert.link ? `<a class="cert-verify" href="${cert.link}" target="_blank" rel="noopener noreferrer" aria-label="Verifikasi sertifikat ${cert.title} (membuka tab baru)"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Verifikasi Sertifikat</span></a>` : `<span class="cert-verify-none"><i class="fas fa-badge-check" aria-hidden="true"></i><span>Sertifikat Kompetensi Resmi</span></span>`}</div>
           </div>
         `).join("");
       }
