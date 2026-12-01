@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naufalfirdauss.github.io/sitemap.xml
+
