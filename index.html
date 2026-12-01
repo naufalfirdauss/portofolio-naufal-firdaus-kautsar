@@ -2640,7 +2640,8 @@
         issuer: "Badan Nasional Sertifikasi Profesi (BNSP) · LSP Universitas Langlangbuana",
         meta: "Software Development · Bandung, Agustus 2026 · Berlaku 3 tahun",
         icon: "fas fa-award",
-        link: null
+        link: null,
+        file: "./assets/Sertifikat_BNSP_Naufal_Firdaus_Kautsar.pdf"
       },
       {
         title: "Cybersecurity for Web Application Bootcamp",
@@ -2754,7 +2755,7 @@
             <h3 class="cert-title">${cert.title}</h3>
             <p class="cert-issuer">${cert.issuer}</p>
             <p class="cert-meta">${cert.meta}</p>
-            <div class="cert-footer">${cert.link ? `<a class="cert-verify" href="${cert.link}" target="_blank" rel="noopener noreferrer" aria-label="Verifikasi sertifikat ${cert.title} (membuka tab baru)"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Verifikasi Sertifikat</span></a>` : `<span class="cert-verify-none"><i class="fas fa-badge-check" aria-hidden="true"></i><span>Sertifikat Kompetensi Resmi</span></span>`}</div>
+            <div class="cert-footer">${cert.link ? `<a class="cert-verify" href="${cert.link}" target="_blank" rel="noopener noreferrer" aria-label="Verifikasi sertifikat ${cert.title} (membuka tab baru)"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Verifikasi Sertifikat</span></a>` : cert.file ? `<a class="cert-verify" href="${cert.file}" target="_blank" rel="noopener noreferrer" aria-label="Lihat sertifikat ${cert.title} (membuka tab baru)"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>Lihat Sertifikat</span></a>` : `<span class="cert-verify-none"><i class="fas fa-badge-check" aria-hidden="true"></i><span>Sertifikat Kompetensi Resmi</span></span>`}</div>
           </div>
         `).join("");
       }
