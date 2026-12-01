@@ -1237,6 +1237,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 28px;
+      align-items: start;
     }
 
     .project-card {
@@ -1294,9 +1295,13 @@
 
     .project-thumbs .medali-shot img {
       width: 100%;
-      height: 120px;
+      height: 100px;
       object-fit: cover;
       object-position: top;
+    }
+
+    .project-thumbs figcaption {
+      display: none;
     }
 
     .project-desc {
@@ -1304,7 +1309,6 @@
       color: var(--text-secondary);
       line-height: 1.6;
       margin-bottom: 18px;
-      flex: 1;
     }
 
     .project-tech {
@@ -2640,7 +2644,7 @@
         title: "Aplikasi Pengelolaan Bank Sampah Berbasis Website (Studi Kasus: Kampung Babakan Buah, Desa Ciheulang)",
         category: "Kerja Praktik",
         subtitle: "Kerja Praktik — Desa Ciheulang · Nov 2025 – Mar 2026",
-        desc: "Aplikasi web pengelolaan bank sampah Desa Ciheulang dengan dua peran pengguna (Pengurus & Nasabah): pencatatan setoran dan jenis sampah, penjualan ke pengepul, transaksi penarikan/pencairan saldo nasabah, dashboard statistik setoran, dan prediksi ARIMA untuk perencanaan pengelolaan sampah.",
+        desc: "Aplikasi web pengelolaan bank sampah Desa Ciheulang dengan dua peran pengguna (Pengurus & Nasabah): pencatatan setoran, penjualan ke pengepul, transaksi saldo nasabah, dashboard statistik, dan prediksi ARIMA.",
         tech: ["Laravel 11", "PHP", "MySQL", "Tailwind CSS", "Alpine.js", "Laravel Breeze"],
         images: [
           { src: "./assets/images/bank-sampah-dashboard-pengurus.jpg", alt: "Dashboard Pengurus Aplikasi Bank Sampah Desa Ciheulang", caption: "Dashboard Pengurus — Bank Sampah Desa Ciheulang" },
