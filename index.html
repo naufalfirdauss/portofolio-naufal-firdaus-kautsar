@@ -1256,12 +1256,21 @@
     }
 
     .project-category {
+      align-self: flex-start;
       font-size: 0.78rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
       color: var(--accent-primary);
-      margin-bottom: 8px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
     }
 
     .project-title {
@@ -1302,7 +1311,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
     }
 
     .tech-badge {
@@ -1313,12 +1321,6 @@
       padding: 3px 8px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-color);
-    }
-
-    .project-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: auto;
     }
 
     .btn-sm {
@@ -2623,46 +2625,34 @@
       {
         title: "MEDALI — Web Perencanaan Inspeksi Pesawat",
         category: "Enterprise Web App",
-        period: "Agu 2026 – Nov 2026",
+        subtitle: "Magang — PT Dirgantara Indonesia · Agu 2026 – Nov 2026",
         desc: "Aplikasi web inspeksi pesawat unit MS-2000 PT Dirgantara Indonesia: 17 model data, 25 tabel, 46 antarmuka, 70+ rute, ekspor otomatis PDF/Excel, 6 user roles, dan audit logging.",
-        tech: ["Laravel 12", "PHP", "MySQL", "Bootstrap", "DomPDF", "Sanctum"],
-        actionLink: "#medali",
-        actionText: "Detail Case Study",
-        actionIcon: "fas fa-arrow-right"
+        tech: ["Laravel 12", "PHP", "MySQL", "Bootstrap", "DomPDF", "Sanctum"]
       },
       {
         title: "Vulnerability Assessment & Hardening MEDALI",
         category: "Proyek Skripsi S1",
-        period: "2025 – 2026",
+        subtitle: "Skripsi S1 — Universitas Langlangbuana · 2025 – 2026",
         desc: "Pengujian penetrasi aplikasi web MEDALI berdasarkan praktik OWASP: menemukan celah IDOR, menerapkan remediation otorisasi, sanitasi input, CSP, dan verifikasi dengan 20+ automated security test.",
-        tech: ["OWASP Top 10", "Burp Suite", "IDOR Remediation", "RBAC", "CSP", "Security Tests"],
-        actionLink: "#medali",
-        actionText: "Lihat Ringkasan",
-        actionIcon: "fas fa-shield-alt"
+        tech: ["OWASP Top 10", "Burp Suite", "IDOR Remediation", "RBAC", "CSP", "Security Tests"]
       },
       {
         title: "Aplikasi Pengelolaan Bank Sampah Berbasis Website (Studi Kasus: Kampung Babakan Buah, Desa Ciheulang)",
         category: "Kerja Praktik",
-        period: "Nov 2025 – Mar 2026",
+        subtitle: "Kerja Praktik — Desa Ciheulang · Nov 2025 – Mar 2026",
         desc: "Aplikasi web pengelolaan bank sampah Desa Ciheulang dengan dua peran pengguna (Pengurus & Nasabah): pencatatan setoran dan jenis sampah, penjualan ke pengepul, transaksi penarikan/pencairan saldo nasabah, dashboard statistik setoran, dan prediksi ARIMA untuk perencanaan pengelolaan sampah.",
         tech: ["Laravel 11", "PHP", "MySQL", "Tailwind CSS", "Alpine.js", "Laravel Breeze"],
         images: [
           { src: "./assets/images/bank-sampah-dashboard-pengurus.jpg", alt: "Dashboard Pengurus Aplikasi Bank Sampah Desa Ciheulang", caption: "Dashboard Pengurus — Bank Sampah Desa Ciheulang" },
           { src: "./assets/images/bank-sampah-dashboard-nasabah.jpg", alt: "Dashboard Nasabah Aplikasi Bank Sampah Desa Ciheulang", caption: "Dashboard Nasabah — Bank Sampah Desa Ciheulang" }
-        ],
-        actionLink: "#contact",
-        actionText: "Tanya Detail Proyek",
-        actionIcon: "fas fa-arrow-right"
+        ]
       },
       {
         title: "Bootcamp Cybersecurity — NusaCodes",
         category: "Pelatihan & Sertifikasi",
-        period: "2026",
+        subtitle: "Bootcamp — NusaCodes · 2026",
         desc: "Pelatihan intensif praktik keamanan siber: identifikasi kerentanan web berbasis OWASP, analisis ancaman jaringan, dan teknik pengamanan sistem informasi.",
-        tech: ["Cybersecurity", "Web Security", "Network Defense", "Threat Analysis"],
-        actionLink: "#contact",
-        actionText: "Tanya Sertifikat",
-        actionIcon: "fas fa-certificate"
+        tech: ["Cybersecurity", "Web Security", "Network Defense", "Threat Analysis"]
       }
     ];
 
@@ -2770,18 +2760,13 @@
       if (projectsContainer) {
         projectsContainer.innerHTML = PROJECTS.map(prj => `
           <div class="project-card">
-            <span class="project-category">${prj.category} &bull; ${prj.period}</span>
+            <span class="project-category">${prj.category}</span>
             <h3 class="project-title">${prj.title}</h3>
+            <p class="project-subtitle">${prj.subtitle}</p>
             ${prj.images ? `<div class="project-thumbs">${prj.images.map(im => `<figure class="medali-shot"><img src="${im.src}" alt="${im.alt}" loading="lazy"><figcaption><strong>${im.caption}</strong></figcaption></figure>`).join("")}</div>` : ""}
             <p class="project-desc">${prj.desc}</p>
             <div class="project-tech">
               ${prj.tech.map(t => `<span class="tech-badge">${t}</span>`).join("")}
-            </div>
-            <div class="project-actions">
-              <a href="${prj.actionLink}" class="btn btn-secondary btn-sm">
-                <span>${prj.actionText}</span>
-                <i class="${prj.actionIcon}" aria-hidden="true"></i>
-              </a>
             </div>
           </div>
         `).join("");
